@@ -159,7 +159,7 @@ class AnalisadorSemantico:
                     if param[1] == "self":
                         self.reportar_erro(f"[ERRO SEMANTICO] (Linha {feature[1]}) Parâmetro 'self' inválido no método '{nome_metodo}'.")
                 
-                #pegando a lista de parametros do metodo
+                #pegando a lista de TIPOS de parametros do metodo
                 tipo_parametros = [i[2][1] for i in lista_parametros]
                 #criando metodo
                 novo_metodo = MetodoDescritor(tipo_retorno_metodo, tipo_parametros)
@@ -208,7 +208,7 @@ class AnalisadorSemantico:
         dicionario = self.escopo_atual[-1]
         dicionario[nome] = tipo
 
-    #Essa função vai tentar buscar um uma variavel na pilha, para fazer isso, ela vai começar a busca do topo para base, se achar a variavel retorna
+    #Essa função vai tentar buscar um uma variavel na pilha, para fazer isso, ela vai começar a busca do topo para base, se achar a variavel retorna o tipo
     def buscar_variavel(self, nome, nome_classe_atual):
         for escopo in reversed(self.escopo_atual):
             if nome in escopo:
@@ -516,7 +516,7 @@ class AnalisadorSemantico:
                 self.entrar_escopo()
                 #adiciono a variavel criada
                 self.adicionar_variavel(ramo[2][1], tipo_ramo)
-                #verifico se não tem erro
+                #verifico se não tem erro, e adiciono o tipo na lista de possiveis tipos de retorno
                 tipos_retorno.append(self.checar_expressao(ramo[4][1], nome_classe_atual))
                 #fecho escopo
                 self.sair_escopo()
